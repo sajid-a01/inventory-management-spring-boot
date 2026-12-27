@@ -1,0 +1,28 @@
+$kind: http-request
+url: http://localhost:8080/api/products
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"\",\r
+
+    \  \"price\": -100,\r
+
+    \  \"quantiy\": -5\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Invalid product is rejected", function () {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Validation errors are returned", function () {
+          const response = pm.response.json();
+          pm.expect(response.message).to.eql("Validation failed");
+          pm.expect(response.errors).to.have.property("name");
+      });
+    language: text/javascript
+order: 6000

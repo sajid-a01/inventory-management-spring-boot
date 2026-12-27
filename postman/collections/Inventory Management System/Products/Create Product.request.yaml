@@ -1,0 +1,29 @@
+$kind: http-request
+url: http://localhost:8080/api/products
+method: POST
+body:
+  type: json
+  content: '{"name":"Laptop","price":65000,"quantity":10}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Product created successfully", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Product ID exists", function () {
+          const product = pm.response.json();
+          pm.expect(product.id).to.exist;
+      });
+
+      pm.test("Product name is correct", function () {
+          const product = pm.response.json();
+          pm.expect(product.name).to.eql("Laptop");
+      });
+
+      if (pm.response.code === 201) {
+          const product = pm.response.json();
+          pm.environment.set("productId", product.id);
+      }
+    language: text/javascript
+order: 1000

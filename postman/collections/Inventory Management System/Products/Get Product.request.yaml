@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost:8080/api/products
+method: GET
+body:
+  type: json
+  content: ""
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Product retrieved successfully", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Product has a name", function () {
+          const product = pm.response.json();
+          pm.expect(product.name).to.be.a("string");
+      });
+    language: text/javascript
+order: 2000

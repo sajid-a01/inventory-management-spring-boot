@@ -1,0 +1,20 @@
+$kind: http-request
+url: http://localhost:8080/api/stock/add/2
+method: POST
+body:
+  type: json
+  content: "{\r\n  \"quantity\": 5\r\n}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Stock added successfully", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Movement type is IN", function () {
+          const movement = pm.response.json();
+          pm.expect(movement.type).to.eql("IN");
+          pm.expect(movement.quantity).to.eql(5);
+      });
+    language: text/javascript
+order: 1000

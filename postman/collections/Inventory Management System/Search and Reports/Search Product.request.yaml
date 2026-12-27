@@ -1,0 +1,6 @@
+$kind: http-request
+url: "\thttp://localhost:8080/api/products/search?name=laptop"
+method: GET
+queryParams:
+  name: laptop
+order: 1000
